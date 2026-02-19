@@ -31,7 +31,7 @@ class LoginFragment : Fragment() {
         val phone = binding.editTextPhone.text?.toString()?.trim().orEmpty()
         val password = binding.editTextNumberPassword.text?.toString().orEmpty()
 
-        // Clear previous errors
+        /// Clear previous errors
         binding.editTextPhone.error = null
         binding.editTextNumberPassword.error = null
 
