@@ -1,5 +1,6 @@
 package com.example.rovo_android
 
+import android.content.Context
 import android.os.Bundle
 import com.google.android.material.snackbar.Snackbar
 import androidx.appcompat.app.AppCompatActivity
@@ -25,14 +26,22 @@ class MainActivity : AppCompatActivity() {
         setSupportActionBar(binding.toolbar)
 
         val navController = findNavController(R.id.nav_host_fragment_content_main)
+        val navGraph = navController.navInflater.inflate(R.navigation.nav_graph)
+
+        val sharedPref = getSharedPreferences("login_prefs", Context.MODE_PRIVATE)
+        val phone = sharedPref.getString("phone", null)
+        val password = sharedPref.getString("password", null)
+        val isLoggedIn = !phone.isNullOrEmpty() && !password.isNullOrEmpty()
+
+        if (isLoggedIn) {
+            navGraph.setStartDestination(R.id.FirstFragment)
+        } else {
+            navGraph.setStartDestination(R.id.LoginFragment)
+        }
+        navController.graph = navGraph
+
         appBarConfiguration = AppBarConfiguration(navController.graph)
         setupActionBarWithNavController(navController, appBarConfiguration)
-
-        binding.fab.setOnClickListener { view ->
-            Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                .setAction("Action", null)
-                .setAnchorView(R.id.fab).show()
-        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

@@ -52,5 +52,6 @@
     <string name="error_phone_empty">Enter your mobile number</string>
     <string name="error_phone_invalid">Enter a valid 10-digit mobile number</string>
     <string name="error_password_empty">Enter your password</string>
-    <string name="error_password_short">Password must be at least 6 characters</string>
+    <string name="error_password_short">Password must be at least 4 characters</string>
+    <string name="logout">Logout</string>
 </resources>
